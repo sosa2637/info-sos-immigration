@@ -26,7 +26,6 @@ export function PremiumPricingSection() {
               productId="pack_pdf" 
               buttonText="Obtenir le Pack" 
               className="w-full bg-slate-900 text-white hover:bg-slate-800"
-              paymentLinkFallback="https://buy.stripe.com/test_pack_pdf"
             />
           </div>
         </CardContent>
@@ -56,7 +55,6 @@ export function PremiumPricingSection() {
               productId="roadmap" 
               buttonText="Générer ma Roadmap" 
               className="w-full bg-amber-600 text-white hover:bg-amber-700"
-              paymentLinkFallback="https://buy.stripe.com/test_roadmap"
             />
           </div>
         </CardContent>
@@ -84,7 +82,6 @@ export function PremiumPricingSection() {
               buttonText="Demander un Audit" 
               variant="outline"
               className="w-full border-slate-900 text-slate-900"
-              paymentLinkFallback="https://buy.stripe.com/test_audit"
             />
           </div>
         </CardContent>
@@ -112,7 +109,6 @@ export function PremiumPricingSection() {
               productId="premium_monthly" 
               buttonText="S'abonner" 
               className="w-full bg-white text-slate-900 hover:bg-slate-200"
-              paymentLinkFallback="https://buy.stripe.com/test_premium"
             />
           </div>
         </CardContent>

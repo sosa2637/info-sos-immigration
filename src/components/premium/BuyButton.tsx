@@ -8,10 +8,9 @@ interface BuyButtonProps {
   buttonText: string;
   variant?: "default" | "outline" | "secondary";
   className?: string;
-  paymentLinkFallback?: string;
 }
 
-export function BuyButton({ productId, buttonText, variant = "default", className, paymentLinkFallback }: BuyButtonProps) {
+export function BuyButton({ productId, buttonText, variant = "default", className }: BuyButtonProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -34,19 +33,11 @@ export function BuyButton({ productId, buttonText, variant = "default", classNam
         // Redirection vers Stripe Checkout
         window.location.href = data.url;
       } else {
-        // En cas d'erreur de config (ex: MVP sans Stripe configuré), utiliser le Payment Link si fourni
-        if (paymentLinkFallback) {
-          window.location.href = paymentLinkFallback;
-        } else {
-          setError(data.error || "Une erreur est survenue.");
-        }
+        // En cas d'erreur de config (ex: MVP sans Stripe configuré)
+        setError(data.error || "Une erreur est survenue.");
       }
     } catch (err) {
-      if (paymentLinkFallback) {
-        window.location.href = paymentLinkFallback;
-      } else {
-        setError("Erreur de connexion au serveur.");
-      }
+      setError("Erreur de connexion au serveur.");
     } finally {
       setIsLoading(false);
     }

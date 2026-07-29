@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
-import { STRIPE_PRODUCTS } from "@/config/stripe-pricing";
+import { getStripeProducts } from "@/config/stripe-pricing";
 
 export async function POST(req: Request) {
   if (!stripe) {
@@ -14,10 +14,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Product ID is required" }, { status: 400 });
     }
 
-    // Retrouver la config du produit depuis le fichier centralisé (serveur)
+    const STRIPE_PRODUCTS = getStripeProducts();
     const productConfig = Object.values(STRIPE_PRODUCTS).find(p => p.id === productId);
 
+    console.log("[Stripe Checkout] Requested productId:", productId);
+    console.log("[Stripe Checkout] Resolved priceId:", productConfig?.priceId);
+
     if (!productConfig || !productConfig.priceId) {
+      console.error("[Stripe Checkout Error] Invalid product or missing Price ID for", productId);
       return NextResponse.json({ error: "Invalid product or missing Price ID" }, { status: 400 });
     }
 

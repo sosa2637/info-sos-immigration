@@ -1,4 +1,4 @@
-export const STRIPE_PRODUCTS = {
+export const getStripeProducts = () => ({
   PACK_PDF: {
     id: 'pack_pdf',
     priceId: process.env.STRIPE_PRICE_PACK_PDF,
@@ -19,4 +19,4 @@ export const STRIPE_PRODUCTS = {
     priceId: process.env.STRIPE_PRICE_PREMIUM,
     mode: 'subscription' as const
   }
-};
+});
