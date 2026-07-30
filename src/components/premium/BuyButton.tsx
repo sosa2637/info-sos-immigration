@@ -18,6 +18,8 @@ export function BuyButton({ productId, buttonText, variant = "default", classNam
     setIsLoading(true);
     setError(null);
 
+    console.log("[BuyButton] Clicked! Calling /api/stripe/checkout for product:", productId);
+
     try {
       const response = await fetch("/api/stripe/checkout", {
         method: "POST",
