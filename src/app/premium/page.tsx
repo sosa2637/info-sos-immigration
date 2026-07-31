@@ -1,12 +1,15 @@
 import React from "react";
 import { PremiumPricingSection } from "@/components/premium/PremiumPricingSection";
+import { getDynamicPricing } from "@/services/pricing";
 
 export const metadata = {
   title: "Services Premium | Info SOS Immigration",
   description: "Accélérez votre projet avec nos offres premium: feuilles de route sur mesure, audits express et abonnement VIP.",
 };
 
-export default function PremiumPage() {
+export default async function PremiumPage() {
+  const pricing = await getDynamicPricing();
+
   return (
     <div className="bg-white min-h-screen pb-24">
       {/* Header */}
@@ -25,7 +28,7 @@ export default function PremiumPage() {
 
       {/* Pricing Section */}
       <div className="container mx-auto max-w-6xl px-4 -mt-12 relative z-10">
-        <PremiumPricingSection />
+        <PremiumPricingSection pricing={pricing} />
       </div>
 
       {/* FAQ / Réassurance */}

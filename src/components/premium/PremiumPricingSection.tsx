@@ -1,20 +1,49 @@
 import React from "react";
 import { BuyButton } from "@/components/premium/BuyButton";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import type { StripePriceInfo } from "@/services/pricing";
 
-export function PremiumPricingSection() {
+interface PremiumPricingSectionProps {
+  pricing?: Record<string, StripePriceInfo> | null;
+}
+
+const formatInterval = (interval: string | null) => {
+  if (interval === 'month') return '/ mois';
+  if (interval === 'year') return '/ an';
+  return 'unique';
+};
+
+const formatPrice = (amount: number | null, currency: string | null) => {
+  if (amount === null || amount === undefined) return "--";
+  return new Intl.NumberFormat('fr-CA', {
+    style: 'currency',
+    currency: currency ? currency.toUpperCase() : 'CAD',
+    maximumFractionDigits: 2
+  }).format(amount);
+};
+
+export function PremiumPricingSection({ pricing }: PremiumPricingSectionProps) {
+  if (!pricing) {
+    return (
+      <div className="text-center p-8 bg-slate-50 rounded-lg border border-slate-200">
+        <h3 className="text-xl font-bold text-slate-900 mb-2">Tarifs momentanément indisponibles</h3>
+        <p className="text-slate-500">Veuillez rafraîchir la page ou réessayer plus tard.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {/* Pack PDF */}
       <Card className="flex flex-col border-slate-200">
         <CardHeader className="bg-slate-50 border-b border-slate-100 pb-4 text-center">
-          <h3 className="text-lg font-bold text-slate-900">Pack Action (PDF)</h3>
-          <p className="text-sm text-slate-500 mt-1">L&apos;essentiel pour démarrer</p>
+          <h3 className="text-lg font-bold text-slate-900">{pricing.pack_pdf?.productName || "Pack Action (PDF)"}</h3>
+          <p className="text-sm text-slate-500 mt-1">L'essentiel pour démarrer</p>
         </CardHeader>
         <CardContent className="pt-6 flex-grow flex flex-col items-center">
           <div className="mb-6 text-center">
-            <span className="text-3xl font-extrabold text-slate-900">9 $</span>
-            <span className="text-slate-500 text-sm ml-1">unique</span>
+            <span className="text-3xl font-extrabold text-slate-900">{formatPrice(pricing.pack_pdf?.amount, pricing.pack_pdf?.currency)}</span>
+            <span className="text-slate-500 text-sm ml-1">{formatInterval(pricing.pack_pdf?.interval)}</span>
           </div>
           <ul className="text-sm text-slate-600 space-y-3 mb-8 w-full">
             <li className="flex items-center gap-2"><span>✅</span> Checklists pas-à-pas</li>
@@ -37,13 +66,13 @@ export function PremiumPricingSection() {
           Recommandé
         </div>
         <CardHeader className="bg-amber-50/50 border-b border-amber-100 pb-4 text-center pt-6">
-          <h3 className="text-lg font-bold text-slate-900">Roadmap Personnalisée</h3>
+          <h3 className="text-lg font-bold text-slate-900">{pricing.roadmap?.productName || "Roadmap Personnalisée"}</h3>
           <p className="text-sm text-slate-500 mt-1">Stratégie sur mesure</p>
         </CardHeader>
         <CardContent className="pt-6 flex-grow flex flex-col items-center">
           <div className="mb-6 text-center">
-            <span className="text-3xl font-extrabold text-slate-900">19 $</span>
-            <span className="text-slate-500 text-sm ml-1">unique</span>
+            <span className="text-3xl font-extrabold text-slate-900">{formatPrice(pricing.roadmap?.amount, pricing.roadmap?.currency)}</span>
+            <span className="text-slate-500 text-sm ml-1">{formatInterval(pricing.roadmap?.interval)}</span>
           </div>
           <ul className="text-sm text-slate-600 space-y-3 mb-8 w-full">
             <li className="flex items-center gap-2"><span>✅</span> Tout le Pack Action</li>
@@ -63,13 +92,13 @@ export function PremiumPricingSection() {
       {/* Audit */}
       <Card className="flex flex-col border-slate-200">
         <CardHeader className="bg-slate-50 border-b border-slate-100 pb-4 text-center">
-          <h3 className="text-lg font-bold text-slate-900">Audit Express</h3>
+          <h3 className="text-lg font-bold text-slate-900">{pricing.audit?.productName || "Audit Express"}</h3>
           <p className="text-sm text-slate-500 mt-1">Revue de votre dossier</p>
         </CardHeader>
         <CardContent className="pt-6 flex-grow flex flex-col items-center">
           <div className="mb-6 text-center">
-            <span className="text-3xl font-extrabold text-slate-900">39 $</span>
-            <span className="text-slate-500 text-sm ml-1">unique</span>
+            <span className="text-3xl font-extrabold text-slate-900">{formatPrice(pricing.audit?.amount, pricing.audit?.currency)}</span>
+            <span className="text-slate-500 text-sm ml-1">{formatInterval(pricing.audit?.interval)}</span>
           </div>
           <ul className="text-sm text-slate-600 space-y-3 mb-8 w-full">
             <li className="flex items-center gap-2"><span>✅</span> Revue de vos relevés de notes</li>
@@ -90,13 +119,13 @@ export function PremiumPricingSection() {
       {/* Abonnement Premium */}
       <Card className="flex flex-col border-slate-200 bg-slate-900 text-slate-100">
         <CardHeader className="border-b border-slate-800 pb-4 text-center">
-          <h3 className="text-lg font-bold text-white">Accès Premium</h3>
-          <p className="text-sm text-slate-400 mt-1">L&apos;outil d&apos;orientation ultime</p>
+          <h3 className="text-lg font-bold text-white">{pricing.premium_monthly?.productName || "Accès Premium"}</h3>
+          <p className="text-sm text-slate-400 mt-1">L'outil d'orientation ultime</p>
         </CardHeader>
         <CardContent className="pt-6 flex-grow flex flex-col items-center">
           <div className="mb-6 text-center">
-            <span className="text-3xl font-extrabold text-white">5.99 $</span>
-            <span className="text-slate-400 text-sm ml-1">/ mois</span>
+            <span className="text-3xl font-extrabold text-white">{formatPrice(pricing.premium_monthly?.amount, pricing.premium_monthly?.currency)}</span>
+            <span className="text-slate-400 text-sm ml-1">{formatInterval(pricing.premium_monthly?.interval)}</span>
           </div>
           <ul className="text-sm text-slate-300 space-y-3 mb-8 w-full">
             <li className="flex items-center gap-2"><span>✅</span> Accès total aux comparateurs avancés</li>

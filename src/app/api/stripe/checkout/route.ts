@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
-import { getStripeProducts } from "@/config/stripe-pricing";
+import { getStripeProducts } from "@/services/pricing";
 
 export async function POST(req: Request) {
   if (!stripe) {
