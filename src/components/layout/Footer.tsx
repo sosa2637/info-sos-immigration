@@ -24,7 +24,7 @@ export function Footer() {
             <li><Link href="/destinations" className="hover:text-white transition-colors">Destinations</Link></li>
             <li><Link href="/comparateur" className="hover:text-white transition-colors">Comparateur</Link></li>
             <li><Link href="/quiz" className="hover:text-white transition-colors">Évaluer mon profil</Link></li>
-            <li><Link href="/ressources/liens-officiels" className="hover:text-white transition-colors">Liens Officiels</Link></li>
+            <li><Link href="/ressources" className="hover:text-white transition-colors">Liens Officiels</Link></li>
           </ul>
         </div>
 

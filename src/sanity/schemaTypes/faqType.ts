@@ -27,6 +27,7 @@ export const faqType = defineType({
           { title: "Études", value: "etudes" },
           { title: "Immigration", value: "immigration" },
           { title: "Coût de vie", value: "cout-de-vie" },
+          { title: "Programmes Premium", value: "premium" },
           { title: "Général", value: "general" },
         ],
       },
