@@ -76,7 +76,7 @@ export function InteractiveQuiz() {
       <div className="h-2 bg-slate-100 w-full">
         <div 
           className="h-full bg-amber-500 transition-all duration-500 ease-out"
-          style={{ width: \`\${isFinished ? 100 : ((currentStep) / QUESTIONS.length) * 100}%\` }}
+          style={{ width: `${isFinished ? 100 : ((currentStep) / QUESTIONS.length) * 100}%` }}
         />
       </div>
 
@@ -102,11 +102,11 @@ export function InteractiveQuiz() {
                   <button
                     key={i}
                     onClick={() => handleSelect(QUESTIONS[currentStep].id, opt.value)}
-                    className={\`w-full text-left p-5 rounded-xl border-2 transition-all flex items-center justify-between \${
+                    className={`w-full text-left p-5 rounded-xl border-2 transition-all flex items-center justify-between ${
                       answers[QUESTIONS[currentStep].id] === opt.value
                         ? "border-amber-500 bg-amber-50 text-slate-900"
                         : "border-slate-200 hover:border-slate-300 text-slate-600"
-                    }\`}
+                    }`}
                   >
                     <span className="font-medium text-lg">{opt.label}</span>
                     {answers[QUESTIONS[currentStep].id] === opt.value && (
@@ -120,20 +120,20 @@ export function InteractiveQuiz() {
                 <button
                   onClick={handleBack}
                   disabled={currentStep === 0}
-                  className={\`flex items-center px-4 py-2 font-medium \${
+                  className={`flex items-center px-4 py-2 font-medium ${
                     currentStep === 0 ? "text-slate-300 cursor-not-allowed" : "text-slate-600 hover:text-slate-900"
-                  }\`}
+                  }`}
                 >
                   <ArrowLeft className="w-5 h-5 mr-2" /> Précédent
                 </button>
                 <button
                   onClick={handleNext}
                   disabled={!answers[QUESTIONS[currentStep].id]}
-                  className={\`flex items-center px-6 py-3 rounded-lg font-bold transition-all \${
+                  className={`flex items-center px-6 py-3 rounded-lg font-bold transition-all ${
                     !answers[QUESTIONS[currentStep].id] 
                       ? "bg-slate-100 text-slate-400 cursor-not-allowed" 
                       : "bg-slate-900 text-white hover:bg-slate-800 hover:shadow-lg"
-                  }\`}
+                  }`}
                 >
                   {currentStep === QUESTIONS.length - 1 ? "Voir les résultats" : "Suivant"} 
                   <ArrowRight className="w-5 h-5 ml-2" />
