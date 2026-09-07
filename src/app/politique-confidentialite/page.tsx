@@ -1,1 +1,1 @@
-import { UnderConstruction } from "@/components/layout/UnderConstruction"; export default function Page() { return <UnderConstruction title="Politique de Confidentialité" /> }
+import React from 'react'; export default function Page() { return <div className="container mx-auto py-24 px-4 prose max-w-3xl"><h1>Politique de Confidentialité</h1><p>Vos données sont en sécurité...</p></div>; }

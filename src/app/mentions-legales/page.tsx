@@ -1,1 +1,1 @@
-import { UnderConstruction } from "@/components/layout/UnderConstruction"; export default function Page() { return <UnderConstruction title="Mentions Légales" /> }
+import React from 'react'; export default function Page() { return <div className="container mx-auto py-24 px-4 prose max-w-3xl"><h1>Mentions Légales</h1><p>Mentions légales du site...</p></div>; }
