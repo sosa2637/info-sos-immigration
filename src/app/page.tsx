@@ -1,112 +1,52 @@
-import React from "react";
 import Link from "next/link";
-import { CountryCard } from "@/components/cards/CountryCard";
+import { ArrowRight, CheckCircle2, ClipboardList, Globe2, ShieldCheck } from "lucide-react";
+
+const features = [
+  { icon: ClipboardList, title: "Centralisez vos démarches", text: "Regroupez les étapes, les documents à préparer et les tâches liées à votre projet." },
+  { icon: CheckCircle2, title: "Suivez votre progression", text: "Visualisez ce qui est à faire, ce qui est en cours et ce qui est terminé." },
+  { icon: ShieldCheck, title: "Gardez le cap sur les sources", text: "Retrouvez des ressources utiles et vérifiez toujours les exigences auprès des organismes officiels." },
+];
 
 export default function Home() {
-  const dummyCountries = [
-    {
-      name: "Canada",
-      slug: "canada",
-      overview: "Une destination de choix offrant d'excellentes opportunités de résidence permanente après diplôme.",
-      tierLevel: 1 as const,
-      tuitionMin: 12000,
-      livingCostMonthly: 1200,
-      workDuringStudy: true,
-    },
-    {
-      name: "France",
-      slug: "france",
-      overview: "Des frais de scolarité subventionnés et un système d'alternance très avantageux.",
-      tierLevel: 1 as const,
-      tuitionMin: 3000,
-      livingCostMonthly: 800,
-      workDuringStudy: true,
-    },
-    {
-      name: "Allemagne",
-      slug: "allemagne",
-      overview: "Études gratuites dans le public et fort besoin en main d'œuvre technique.",
-      tierLevel: 1 as const,
-      tuitionMin: 0,
-      livingCostMonthly: 900,
-      workDuringStudy: true,
-    },
-    {
-      name: "Suisse",
-      slug: "suisse",
-      overview: "Qualité de vie exceptionnelle, mais coût de la vie et exigences d'admission très élevés.",
-      tierLevel: 2 as const,
-      tuitionMin: 1500,
-      livingCostMonthly: 2000,
-      workDuringStudy: false,
-    }
-  ];
-
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* HERO SECTION */}
-      <section className="bg-slate-900 text-slate-50 py-20 px-4">
-        <div className="container mx-auto max-w-5xl text-center space-y-8">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-            Le référentiel mondial pour votre projet d&apos;études
-          </h1>
-          <p className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
-            Votre projet de mobilité a besoin de données, de clarté et de trajectoires réalistes, pas de promesses commerciales. Comparez 11 destinations avec des données 100% officielles.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
-            <Link 
-              href="/comparateur/pays" 
-              className="bg-amber-600 text-white hover:bg-amber-700 px-8 py-3 rounded-md font-medium text-lg transition-colors shadow-lg"
-            >
-              📊 Lancer le comparateur
-            </Link>
-            <Link 
-              href="/quiz" 
-              className="bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white px-8 py-3 rounded-md font-medium text-lg border border-slate-700 transition-colors"
-            >
-              Évaluer mon profil
-            </Link>
+    <div className="bg-white">
+      <section className="relative overflow-hidden bg-slate-950 px-4 py-24 text-white sm:py-32">
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl" />
+        <div className="relative mx-auto max-w-6xl">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-slate-200"><Globe2 size={16} /> Votre projet de mobilité, mieux organisé</p>
+          <h1 className="mt-8 max-w-4xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">Préparez votre mobilité internationale avec plus de clarté.</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">Un espace personnel pour structurer vos démarches, organiser vos échéances et suivre votre progression, étape après étape.</p>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <Link href="/inscription" className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-7 py-4 font-semibold text-slate-950 transition hover:bg-amber-400">Créer mon espace <ArrowRight size={18} /></Link>
+            <Link href="/destinations" className="inline-flex items-center justify-center rounded-lg border border-white/20 px-7 py-4 font-semibold text-white transition hover:bg-white/10">Explorer les destinations</Link>
           </div>
+          <p className="mt-5 text-xs text-slate-400">Gratuit pour commencer · Vos projets restent dans votre espace personnel</p>
         </div>
       </section>
 
-      {/* DESTINATIONS PREVIEW */}
-      <section className="py-20 px-4 bg-slate-50">
-        <div className="container mx-auto max-w-7xl">
-          <div className="flex justify-between items-end mb-10">
-            <div>
-              <h2 className="text-3xl font-bold text-slate-900 mb-2">Destinations Stratégiques</h2>
-              <p className="text-slate-600">Explorez les options les plus demandées (données mises à jour ce mois-ci).</p>
-            </div>
-            <Link href="/destinations" className="hidden sm:block text-slate-900 font-medium hover:underline underline-offset-4">
-              Voir tous les pays &rarr;
-            </Link>
+      <section className="px-4 py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-widest text-amber-600">Un parcours plus lisible</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Tout votre projet au même endroit.</h2>
+            <p className="mt-4 leading-relaxed text-slate-600">La mobilité internationale implique de nombreuses étapes. Info SOS Mobility vous aide à les organiser sans vous promettre de visa, d’admission ou de résultat administratif.</p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {dummyCountries.map((country) => (
-              <CountryCard key={country.slug} {...country} />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {features.map(({ icon: Icon, title, text }) => (
+              <article key={title} className="rounded-2xl border border-slate-200 bg-slate-50 p-7">
+                <div className="inline-flex rounded-xl bg-white p-3 text-amber-600 shadow-sm"><Icon size={24} /></div>
+                <h3 className="mt-5 text-lg font-bold text-slate-950">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">{text}</p>
+              </article>
             ))}
           </div>
-          
-          <div className="mt-8 text-center sm:hidden">
-            <Link href="/destinations" className="text-slate-900 font-medium hover:underline underline-offset-4">
-              Voir tous les pays &rarr;
-            </Link>
-          </div>
         </div>
       </section>
-      
-      {/* ANTI-SCAM HIGHLIGHT */}
-      <section className="py-16 px-4 bg-white border-y border-slate-200">
-        <div className="container mx-auto max-w-4xl text-center space-y-6">
-          <div className="inline-flex items-center justify-center p-3 bg-red-50 text-red-600 rounded-full mb-4">
-            <span className="text-2xl">🛡️</span>
-          </div>
-          <h2 className="text-3xl font-bold text-slate-900">Protégez votre projet</h2>
-          <p className="text-slate-600 text-lg leading-relaxed">
-            Chaque année, des milliers d&apos;étudiants sont victimes de fausses promesses d&apos;admission ou de frais cachés. Sur Info SOS Immigration, chaque chiffre est accompagné d&apos;un certificat de traçabilité pointant vers la source officielle (Gouvernement, Universités).
-          </p>
+
+      <section className="border-y border-slate-200 bg-slate-50 px-4 py-16">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <div><h2 className="text-2xl font-bold text-slate-950">Prêt à structurer votre projet ?</h2><p className="mt-2 text-slate-600">Créez votre compte et retrouvez votre espace personnel.</p></div>
+          <Link href="/inscription" className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-6 py-3 font-semibold text-white hover:bg-slate-800">Commencer <ArrowRight size={18} /></Link>
         </div>
       </section>
     </div>
