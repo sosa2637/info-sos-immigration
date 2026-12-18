@@ -1,8 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const name = typeof body.name === "string" ? body.name.trim() : "";
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
 
     const passwordHash = await bcrypt.hash(password, 12);
     const user = await prisma.user.create({
-      data: { name, email, passwordHash, locale: "fr" },
+      data: { name, email, passwordHash, locale: request.cookies.get("locale")?.value === "en" ? "en" : "fr" },
       select: { id: true, name: true, email: true },
     });
     return NextResponse.json({ user }, { status: 201 });
