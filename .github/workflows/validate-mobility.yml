@@ -1,4 +1,4 @@
-name: Validate Info SOS Mobility
+name: Validate and migrate Info SOS Mobility
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 jobs:
-  validate:
+  validate-and-migrate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout feature branch
@@ -48,6 +48,12 @@ jobs:
 
       - name: Validate Prisma schema
         env:
-          DATABASE_URL: "postgresql://user:password@localhost:5432/infosostest"
-          DIRECT_URL: "postgresql://user:password@localhost:5432/infosostest"
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
         run: npx prisma validate
+
+      - name: Apply database migrations
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+        run: npx prisma migrate deploy
