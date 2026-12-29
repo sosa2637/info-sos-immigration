@@ -11,51 +11,50 @@ interface BuyButtonProps {
 }
 
 export function BuyButton({ productId, buttonText, variant = "default", className }: BuyButtonProps) {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState<"stripe" | "saspay" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const handleCheckout = async () => {
-    setIsLoading(true);
+  const handleCheckout = async (provider: "stripe" | "saspay") => {
+    setIsLoading(provider);
     setError(null);
-
-    console.log("[BuyButton] Clicked! Calling /api/stripe/checkout for product:", productId);
-
     try {
-      const response = await fetch("/api/stripe/checkout", {
+      const response = await fetch(provider === "stripe" ? "/api/stripe/checkout" : "/api/saspay/checkout", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ productId }),
       });
-
       const data = await response.json();
-
       if (response.ok && data.url) {
-        // Redirection vers Stripe Checkout
-        window.location.href = data.url;
-      } else {
-        // En cas d'erreur de config (ex: MVP sans Stripe configuré)
-        setError(data.error || "Une erreur est survenue.");
+        window.location.assign(data.url);
+        return;
       }
-    } catch (err) {
+      setError(data.error || "Une erreur est survenue.");
+    } catch {
       setError("Erreur de connexion au serveur.");
     } finally {
-      setIsLoading(false);
+      setIsLoading(null);
     }
   };
 
   return (
     <div className="w-full flex flex-col gap-2">
-      <Button 
-        variant={variant} 
-        className={className} 
-        onClick={handleCheckout} 
-        disabled={isLoading}
+      <Button
+        variant={variant}
+        className={className}
+        onClick={() => handleCheckout("stripe")}
+        disabled={isLoading !== null}
       >
-        {isLoading ? "Préparation..." : buttonText}
+        {isLoading === "stripe" ? "Préparation..." : `${buttonText} · Carte`}
       </Button>
-      {error && <p className="text-red-500 text-xs text-center">{error}</p>}
+      <Button
+        variant="outline"
+        className="w-full border-[#173b32] text-[#173b32] hover:bg-[#edf2ec]"
+        onClick={() => handleCheckout("saspay")}
+        disabled={isLoading !== null}
+      >
+        {isLoading === "saspay" ? "Préparation..." : "Payer en FCFA · Mobile Money"}
+      </Button>
+      {error && <p className="text-red-600 text-xs text-center">{error}</p>}
     </div>
   );
 }
