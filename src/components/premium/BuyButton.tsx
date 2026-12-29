@@ -52,7 +52,7 @@ export function BuyButton({ productId, buttonText, variant = "default", classNam
         onClick={() => handleCheckout("saspay")}
         disabled={isLoading !== null}
       >
-        {isLoading === "saspay" ? "Préparation..." : "Payer en FCFA · Mobile Money"}
+        {isLoading === "saspay" ? "Préparation..." : productId === "premium_monthly" ? "Payer 12 000 FCFA · 12 mois" : "Payer en FCFA · Mobile Money"}
       </Button>
       {error && <p className="text-red-600 text-xs text-center">{error}</p>}
     </div>
