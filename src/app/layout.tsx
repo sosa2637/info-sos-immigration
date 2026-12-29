@@ -8,8 +8,8 @@ import { Footer } from "@/components/layout/Footer";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getLocale } from "@/lib/i18n";
 
-const inter = Inter({ variable: "--font-sans", subsets: ["latin"] });
-const playfair = Playfair_Display({ variable: "--font-heading", subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: "Info SOS Mobility | Organisez votre projet de mobilité",
