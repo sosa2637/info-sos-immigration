@@ -18,9 +18,9 @@ export default async function ProjectsPage() {
     ...project,
     targetDepartureAt: project.targetDepartureAt?.toISOString() ?? null,
   }));
-  return <main className="min-h-[75vh] bg-slate-50 px-4 py-12"><div className="mx-auto max-w-6xl">
-    <p className="text-sm font-semibold uppercase tracking-wider text-amber-600">{locale === "en" ? "Personal dashboard" : "Espace personnel"}</p>
-    <div className="mb-8 mt-2 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><h1 className="text-3xl font-bold text-slate-950">{locale === "en" ? "My mobility projects" : "Mes projets de mobilité"}</h1><p className="mt-2 text-slate-600">{locale === "en" ? "Create and manage your international mobility projects." : "Crée et gère tes projets de mobilité internationale."}</p></div><a href="/dashboard" className="text-sm font-semibold text-slate-700 underline">{locale === "en" ? "Back to dashboard" : "Retour au tableau de bord"}</a></div>
+  return <main className="min-h-[80vh] bg-[#f7f7f3] px-5 py-12 sm:px-8 lg:px-12 lg:py-16"><div className="mx-auto max-w-[1380px]">
+    <p className="editorial-kicker">{locale === "en" ? "Personal dashboard" : "Espace personnel"}</p>
+    <div className="mb-10 mt-3 flex flex-col justify-between gap-4 border-b border-[#e1e6de] pb-8 sm:flex-row sm:items-end"><div><h1 className="editorial-title text-4xl sm:text-5xl">{locale === "en" ? "My mobility projects" : "Mes projets de mobilité"}</h1><p className="mt-3 text-sm text-[#69756e]">{locale === "en" ? "Create and manage your international mobility projects." : "Crée et gère tes projets de mobilité internationale."}</p></div><a href="/dashboard" className="text-xs font-semibold text-[#52675a] underline decoration-[#c6d2c5] underline-offset-4">{locale === "en" ? "Back to dashboard" : "Retour au tableau de bord"}</a></div>
     <ProjectsManager initialProjects={initialProjects} locale={locale} />
   </div></main>;
 }
