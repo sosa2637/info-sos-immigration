@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import { cookies } from "next/headers";
 import "./globals.css";
 import { DisclaimerBanner } from "@/components/layout/DisclaimerBanner";
@@ -9,7 +9,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { getLocale } from "@/lib/i18n";
 
 const inter = Inter({ variable: "--font-sans", subsets: ["latin"] });
-const outfit = Outfit({ variable: "--font-heading", subsets: ["latin"] });
+const playfair = Playfair_Display({ variable: "--font-heading", subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: "Info SOS Mobility | Organisez votre projet de mobilité",
@@ -20,7 +20,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const locale = getLocale((await cookies()).get("locale")?.value);
   return (
     <html lang={locale}>
-      <body className={`${inter.variable} ${outfit.variable} antialiased min-h-screen flex flex-col font-sans`}>
+      <body className={`${inter.variable} ${playfair.variable} antialiased min-h-screen flex flex-col font-sans`}>
         <TooltipProvider><DisclaimerBanner /><Navbar /><main className="flex-grow">{children}</main><Footer /></TooltipProvider>
       </body>
     </html>
