@@ -7,7 +7,7 @@ const PRODUCTS: Record<string, { title: string; amount: string | undefined }> = 
   pack_pdf: { title: "Pack Action PDF", amount: process.env.SASPAY_PRICE_PACK_PDF_XAF },
   roadmap: { title: "Roadmap personnalisée", amount: process.env.SASPAY_PRICE_ROADMAP_XAF },
   audit: { title: "Audit express", amount: process.env.SASPAY_PRICE_AUDIT_XAF },
-  premium_monthly: { title: "Accès Premium", amount: process.env.SASPAY_PRICE_PREMIUM_XAF },
+  premium_monthly: { title: "Accès Premium annuel (12 mois)", amount: process.env.SASPAY_PRICE_PREMIUM_XAF },
 };
 
 export async function POST(request: Request) {
