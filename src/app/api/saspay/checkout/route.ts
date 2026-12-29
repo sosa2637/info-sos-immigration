@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
     try {
       const checkout = await createSasPayCheckout({
-        amount: Number(amount).toFixed(2),
+        amount: `${amount.split(".")[0]}.${(amount.split(".")[1] || "").padEnd(2, "0")}`,
         description: product.title,
         email: user.email,
         name: user.name || user.email,
