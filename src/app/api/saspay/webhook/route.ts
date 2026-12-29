@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getSasPayCheckoutStatus, verifySasPayTransaction } from "@/lib/saspay";
 
@@ -18,7 +19,7 @@ async function activateAnnualPremium(paymentId: string, transaction: Record<stri
         status: "SUCCEEDED",
         providerTransactionId: String(transaction.id),
         paidAt: new Date(),
-        rawProviderData: { webhook: event, verified: transaction },
+        rawProviderData: JSON.parse(JSON.stringify({ webhook: event, verified: transaction })) as Prisma.InputJsonValue,
       },
     });
     if (transition.count !== 1) return;
