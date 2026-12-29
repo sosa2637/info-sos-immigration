@@ -54,8 +54,9 @@ export async function POST(request: Request) {
       }
 
       await prisma.$transaction(async (tx) => {
-        await tx.payment.update({
-          where: { id: payment.id },
+        // Conditional transition makes duplicate or concurrent webhook deliveries idempotent.
+        const transition = await tx.payment.updateMany({
+          where: { id: payment.id, status: "PENDING" },
           data: {
             status: "SUCCEEDED",
             providerTransactionId: transactionId,
@@ -63,6 +64,8 @@ export async function POST(request: Request) {
             rawProviderData: event,
           },
         });
+
+        if (transition.count !== 1) return;
 
         if (payment.description === "Accès Premium annuel (12 mois)") {
           const now = new Date();
